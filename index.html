@@ -271,6 +271,59 @@ dialog[open]{animation:pop .3s cubic-bezier(.2,.7,.2,1)}
   .dlg{padding:24px 22px 32px}
 }
 @media (max-width:640px){.work{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+/* ---- phone & tablet polish ---- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a,.chip,.gitem,.proj{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.mails{display:grid;justify-items:start;gap:2px;margin:18px 0 26px}.mails .mail{margin:0}
+@media (pointer:coarse),(max-width:900px){
+  .icon{width:44px;height:44px}
+  .brand{display:inline-flex;align-items:center;min-height:44px}
+  .chip{min-height:44px;padding:0 18px}
+  .btn{min-height:46px;justify-content:center}
+  .qblock{width:34px;height:34px;font-size:.95rem}
+  input,select,textarea{font-size:16px;min-height:44px}
+  textarea{min-height:130px}
+  .links a{padding:14px 0}
+  .social{gap:12px}
+  .social a,footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+  .gitem:active img,.proj:active{transform:scale(.99)}
+  .gitem:hover img{transform:none;box-shadow:none}
+  #lb .icon{width:48px;height:48px}
+}
+/* tablet: keep the two-column hero and a roomier gallery */
+@media (min-width:641px) and (max-width:900px){
+  .hero{grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
+  .portrait{max-width:none}
+  .gallery{grid-template-columns:repeat(3,1fr)}
+  .dlg{padding:30px 34px 38px}
+}
+/* phone */
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  nav{height:62px;gap:8px}
+  .links{top:62px;padding:6px 20px 14px}
+  .brand{font-size:1.02rem;white-space:nowrap}
+  .tools{gap:6px}
+  .icon{width:42px;height:42px}
+  .coinct{padding:0}
+  section{padding:56px 0}
+  .hero{padding-top:32px}
+  .cta .btn{flex:1 1 100%}
+  .filters{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:2px 20px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .filters::-webkit-scrollbar{display:none}
+  .chip{flex:none;white-space:nowrap}
+  .gallery{grid-template-columns:repeat(2,1fr);gap:16px 12px}
+  .social{display:grid;grid-template-columns:1fr 1fr}
+  .social a{justify-content:center;border:1px solid var(--line);border-radius:999px}
+  dialog{width:100%;max-width:100%;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
+  .dlg{padding:16px 18px 28px}
+  .close{margin:8px 8px 0 0}
+  #lb{width:100%;max-width:100%;height:100dvh;max-height:100dvh;border-radius:0}
+  #lb img{max-height:none;flex:1;min-height:0}
+  #gtoast{bottom:96px;font-size:.84rem;padding:10px 16px}
+  .res b{font-size:1.7rem}
+}
+@media (max-width:360px){.brand{font-size:.95rem}.coinct{display:none}}
 @media print{header,.notice,.tools,.cta,form{display:none}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -596,7 +649,7 @@ $$('[data-email]').forEach(a=>a.addEventListener('click',e=>{
   e.preventDefault();
   if(a.classList.contains('mail')){
     if(!a.dataset.shown){
-      a.outerHTML=EMS.map(m=>'<a class="mail" href="mailto:'+m+'">'+m+'</a>').join('<br>');
+      a.outerHTML='<div class="mails">'+EMS.map(m=>'<a class="mail" href="mailto:'+m+'">'+m+'</a>').join('')+'</div>';
     }
   } else location.href='mailto:'+TO;
 }));
@@ -676,7 +729,7 @@ $$('#cert-filters .chip').forEach(b=>b.onclick=()=>{
   function setOn(v,first){
     on=v;store.set('game',v?'1':'0');document.body.classList.toggle('game-on',v);tg.setAttribute('aria-pressed',v);
     if(v){layout();last=performance.now();if(!running){running=true;requestAnimationFrame(frame)}
-      if(first)setTimeout(()=>toast('Scroll to run · press Space or tap the ground to jump · collect coins · hit the ? blocks',6000),1200)}
+      if(first)setTimeout(()=>toast(matchMedia('(pointer:coarse)').matches?'Scroll to run · tap the ground to jump · collect coins · tap the ? blocks':'Scroll to run · press Space or tap the ground to jump · collect coins · hit the ? blocks',6000),1200)}
   }
   blocks.forEach(b=>b.addEventListener('click',()=>{
     if(b.classList.contains('used'))return;
