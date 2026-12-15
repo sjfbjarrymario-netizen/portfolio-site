@@ -589,21 +589,27 @@ const spy=new IntersectionObserver(es=>es.forEach(e=>{
 }),{rootMargin:'-45% 0px -50% 0px'});
 $$('main section').forEach(s=>spy.observe(s));
 
-/* email address is assembled here, not written in the page, so bots can't scrape it */
-const EM=['jd.mario21','gmail.com'].join('@');
+/* email addresses are assembled here, not written in the page, so bots can't scrape them */
+const EMS=[['jd.mario21','gmail.com'].join('@'),['mariojarry31','gmail.com'].join('@')];
+const TO=EMS.join(',');
 $$('[data-email]').forEach(a=>a.addEventListener('click',e=>{
   e.preventDefault();
-  if(a.classList.contains('mail')&&!a.dataset.shown){a.textContent=EM;a.href='mailto:'+EM;a.dataset.shown='1'}
-  else location.href='mailto:'+EM;
+  if(a.classList.contains('mail')){
+    if(!a.dataset.shown){
+      a.outerHTML=EMS.map(m=>'<a class="mail" href="mailto:'+m+'">'+m+'</a>').join('<br>');
+    }
+  } else location.href='mailto:'+TO;
 }));
-/* contact form: opens the visitor's email app with the message pre-filled (no server needed) */
+/* contact form: pre-fills an email to both addresses; works with a mail app or Gmail in the browser */
 $('#form').onsubmit=e=>{
   e.preventDefault();
   const f=Object.fromEntries(new FormData(e.target));
+  const subject='Portfolio enquiry: '+f.type;
   const body=f.message+'\n\n— '+f.name+' ('+f.email+')';
-  window.gameToast&&gameToast('1-UP! Opening your email app 🍄');
-  location.href='mailto:'+EM+'?subject='+encodeURIComponent('Portfolio enquiry: '+f.type)+'&body='+encodeURIComponent(body);
-  $('#fmsg').textContent='Opening your email app. If nothing opens, write to '+EM+'.';
+  const gmail='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(TO)+'&su='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  window.gameToast&&gameToast('1-UP! Opening your email 🍄');
+  location.href='mailto:'+TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  $('#fmsg').innerHTML='Opening your email app. No mail app? <a href="'+gmail+'" target="_blank" rel="noopener noreferrer">Send it with Gmail in your browser ↗</a>';
 };
 $('#yr').textContent=new Date().getFullYear();
 
