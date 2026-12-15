@@ -271,6 +271,9 @@ dialog[open]{animation:pop .3s cubic-bezier(.2,.7,.2,1)}
   .dlg{padding:24px 22px 32px}
 }
 @media (max-width:640px){.work{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:12px 0 26px}
+.shots .gitem img{aspect-ratio:4/3;object-position:top}
+@media (max-width:640px){.shots{grid-template-columns:1fr}}
 /* ---- phone & tablet polish ---- */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 button,a,.chip,.gitem,.proj{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -513,6 +516,7 @@ const projects=[
   summary:"A web portal I built for the company that brings supplies, stock requests, audits and IT devices into one place.",tags:["Next.js","TypeScript","Supabase","Vercel"],
   overview:"URSP (Unified Resource & Services Portal) started as an inventory system and grew into a single portal for the company's supplies, consumables, furniture and equipment, and IT devices. I converted the original PHP version to TypeScript so it follows the company standard, and it now runs on Vercel with a Supabase (Postgres) database. It is live and in use. Sign-in is required, so visitors will see only the login page; get in touch for a walkthrough.",
   points:["Supply and restock requests with approval and release steps","Stock audits, reports, and Excel and PDF exports with the company letterhead","Roles and permissions for Admin, Staff, Auditor and User, with sign-up approval and password reset by email","IT device register with assign, transfer and return, IT requests and an IT dashboard","Purchased-stock tracking, a calendar, a stock-room map and a built-in chat"],
+  shots:[{t:"Accounts and roles (test accounts, emails hidden)",src:"images/ursp-accounts.jpg"},{t:"Management Reports: the monthly pack",src:"images/ursp-reports.jpg"}],
   stats:[["Live","In use"],["4","User roles"],["Next.js","TypeScript"]]},
  {id:2,img:"images/st-joseph.jpg",fit:"contain",cat:"Work",badge:"Now",title:"Software Development",org:"St. Joseph Fish Brokerage, Inc.",role:"IT Staff (Software Development)",period:"May 2026 — Present",
   summary:"Building and maintaining software for a Navotas-based fish brokerage.",tags:["Software development","AI-assisted coding","Databases"],
@@ -609,10 +613,13 @@ function openCase(id){
    ${p.img?`<div class="hero-img"><img src="${p.img}" alt="${esc(p.title)} logo"></div>`:`<div class="tile t${p.id%4}"><span>${esc(p.badge)}</span><small>${esc(p.org)}</small></div>`}
    <div class="info"><div><b>Organization</b><span>${esc(p.org)}</span></div><div><b>Role</b><span>${esc(p.role)}</span></div><div><b>Period</b><span>${esc(p.period)}</span></div></div>
    <div class="cs"><h4>Overview</h4><p>${esc(p.overview)}</p><h4>Highlights</h4><ul class="pts">${p.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+   ${p.shots?`<div class="label">Screenshots</div><div class="shots">${p.shots.map((s,n)=>`<button class="gitem" data-n="${n}" aria-label="View: ${esc(s.t)}"><img src="${s.src}" alt="${esc(s.t)}"><span>${esc(s.t)}</span></button>`).join('')}</div>`:''}
    <div class="label">At a glance</div>
    <div class="results">${p.stats.map(r=>`<div class="res"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('')}</div>
    ${p.link?`<a class="btn" href="${p.link}" target="_blank" rel="noopener noreferrer" style="margin-right:10px">Visit ${esc(p.linkText||'site')} ↗</a>`:''}<a class="btn" href="#contact" onclick="dlg.close()">Get in touch</a></div>`;
   dlg.showModal();dlg.scrollTop=0;
+  const sh=dlg.querySelector('.shots');
+  if(sh)sh.addEventListener('click',e=>{const b=e.target.closest('.gitem');if(b)openLb(p.shots,+b.dataset.n)});
 }
 $('#work-grid').addEventListener('click',e=>{const b=e.target.closest('.proj');if(b)openCase(b.dataset.id)});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
