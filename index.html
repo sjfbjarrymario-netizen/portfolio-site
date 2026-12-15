@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarry Diaz Mario — IT Professional: Support, Software & Training</title>
+<meta name="description" content="Portfolio of Jarry Diaz Mario: IT instructor and technical support specialist, now in software development. Experience, recognition, certifications and contact.">
+<style>
+:root{
+  --bg:#fafaf8; --surface:#ffffff; --text:#151513; --muted:#6a6a64; --faint:#a3a39b; --line:#e6e4de;
+  --accent:#d3302a; --accent-soft:#fbe9e7; --cloud:#e9f0fb;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --max:1080px; --r:10px;
+}
+[data-theme="dark"]{--bg:#111110;--surface:#181817;--text:#f1f0ec;--muted:#a09f97;--faint:#6d6c66;--line:#2a2a27;--accent:#ff7d72;--accent-soft:#2e1a19;--cloud:#18202c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.label{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+/* sample notice */
+.notice{background:var(--accent-soft);color:var(--accent);font-size:.8rem;text-align:center;padding:8px 40px;position:relative}
+.notice button{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:0;color:inherit;font-size:1.1rem;cursor:pointer;line-height:1}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.scrolled{border-color:var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
+.brand{font-family:var(--serif);font-size:1.2rem;font-weight:600;letter-spacing:-.01em}
+.links{display:flex;gap:30px;list-style:none}
+.links a{font-size:.9rem;color:var(--muted);position:relative;padding:4px 0;transition:color .2s}
+.links a::after{content:"";position:absolute;left:0;bottom:-2px;height:1px;width:100%;background:var(--text);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.links a:hover,.links a.active{color:var(--text)}
+.links a:hover::after,.links a.active::after{transform:scaleX(1)}
+.tools{display:flex;gap:10px;align-items:center}
+.icon{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--text);cursor:pointer;font-size:.95rem;transition:border-color .2s}
+.icon:hover{border-color:var(--text)}
+.menu{display:none}
+
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 .9rem var(--sans);padding:12px 22px;border-radius:999px;border:1px solid var(--text);background:var(--text);color:var(--bg);cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--text)}
+.btn.sm{padding:9px 18px;font-size:.85rem}
+
+/* hero */
+.hero{padding:88px 0 64px;display:grid;grid-template-columns:1.5fr 1fr;gap:72px;align-items:end}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted);margin-bottom:28px}
+.status i{width:8px;height:8px;border-radius:50%;background:#3a9d5d;box-shadow:0 0 0 4px rgba(58,157,93,.18)}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.5rem,6vw,4.6rem);line-height:1.05;letter-spacing:-.03em;margin-bottom:26px}
+h1 em{font-style:italic;color:var(--accent)}
+.lead{color:var(--muted);font-size:1.12rem;max-width:560px;margin-bottom:34px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.portrait{border-radius:var(--r);overflow:hidden;background:var(--line);aspect-ratio:4/5}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:24px}
+.fact{padding:26px 0 26px 24px;border-left:1px solid var(--line)}
+.fact:first-child{border-left:0;padding-left:0}
+.fact b{display:block;font-family:var(--serif);font-weight:500;font-size:2.3rem;letter-spacing:-.02em;line-height:1.1}
+.fact span{font-size:.85rem;color:var(--muted)}
+.clients{display:flex;flex-wrap:wrap;gap:12px 38px;align-items:center;padding:20px 0 0;color:var(--faint);font-family:var(--serif);font-size:1.1rem}
+.clients .label{margin-right:8px;font-family:var(--sans)}
+
+/* sections */
+section{padding:96px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px;flex-wrap:wrap}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,3.6vw,2.7rem);letter-spacing:-.02em;line-height:1.12;margin-top:10px;max-width:640px}
+.rule{border-top:1px solid var(--line)}
+
+/* work */
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:500 .85rem var(--sans);padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s}
+.chip:hover{border-color:var(--text);color:var(--text)}
+.chip[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.work{display:grid;grid-template-columns:1fr 1fr;gap:56px 40px}
+.proj{cursor:pointer;display:block;text-align:left;background:none;border:0;color:inherit;font:inherit}
+.proj[hidden]{display:none}
+.proj .img{border-radius:var(--r);overflow:hidden;background:var(--line);aspect-ratio:16/10;margin-bottom:18px}
+.proj .img img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.proj:hover .img img{transform:scale(1.04)}
+.proj .meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.82rem}
+.proj h3{font-family:var(--serif);font-weight:500;font-size:1.45rem;letter-spacing:-.01em;margin:6px 0 4px;display:flex;align-items:center;gap:8px}
+.proj h3 span{opacity:0;transform:translateX(-6px);transition:all .25s;color:var(--accent)}
+.proj:hover h3 span{opacity:1;transform:none}
+.proj p{color:var(--muted);font-size:.95rem}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tags span{font-size:.75rem;padding:3px 11px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+
+/* tiles (image-free project cards) */
+.tile{display:flex;flex-direction:column;justify-content:space-between;padding:26px;background:var(--accent-soft);color:var(--accent)}
+.tile span{font-family:var(--serif);font-size:clamp(2.4rem,5vw,3.6rem);line-height:1;letter-spacing:-.03em}
+.tile small{font-size:.85rem;color:var(--muted)}
+.tile.t1{background:var(--line);color:var(--text)}
+.tile.t2{background:var(--surface);border:1px solid var(--line);color:var(--text)}
+.tile.t3{background:var(--text);color:var(--bg)}.tile.t3 small{color:var(--faint)}
+.proj .tile{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.proj:hover .tile{transform:scale(1.03)}
+.dlg .tile{border-radius:var(--r);margin:26px 0;aspect-ratio:auto;min-height:150px}
+.pts{margin:10px 0 0 18px;color:var(--muted)}.pts li{margin:7px 0}
+/* services */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.col{padding:32px 32px 8px 0}
+.col+.col{padding-left:32px;border-left:1px solid var(--line)}
+.col small{font-family:var(--serif);color:var(--accent);font-size:1rem}
+.col h3{font-family:var(--serif);font-weight:500;font-size:1.4rem;margin:8px 0 10px}
+.col p{color:var(--muted);font-size:.95rem;margin-bottom:16px}
+.col ul{list-style:none;color:var(--muted);font-size:.9rem;margin-bottom:24px}
+.col li{padding:7px 0;border-top:1px solid var(--line)}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:s}
+.step{counter-increment:s;padding-top:18px;border-top:2px solid var(--text)}
+.step::before{content:"0" counter(s);font-family:var(--serif);color:var(--faint);font-size:.95rem}
+.step h3{font-family:var(--serif);font-weight:500;font-size:1.2rem;margin:6px 0}
+.step p{color:var(--muted);font-size:.9rem}
+
+/* about */
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:start}
+.about .portrait{position:sticky;top:100px}
+.about p{color:var(--muted);margin-bottom:18px;font-size:1.02rem}
+.about p:first-of-type{color:var(--text);font-family:var(--serif);font-size:1.5rem;line-height:1.4;letter-spacing:-.01em}
+.dl{display:grid;grid-template-columns:140px 1fr;gap:0;margin:32px 0;border-top:1px solid var(--line)}
+.dl dt,.dl dd{padding:13px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.dl dt{color:var(--muted)}
+.skillgroup{margin-top:28px}
+.skillgroup .label{margin-bottom:12px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{font-size:.85rem;padding:6px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+
+/* experience */
+.row{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:30px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .when{color:var(--muted);font-size:.88rem;padding-top:4px}
+.row h3{font-family:var(--serif);font-weight:500;font-size:1.3rem}
+.row .where{color:var(--accent);font-size:.9rem;margin-bottom:8px}
+.row p{color:var(--muted);font-size:.95rem;max-width:620px}
+.row ul{margin:10px 0 0 18px;color:var(--muted);font-size:.93rem}
+.row li{margin:3px 0}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:64px}
+.mini{padding:14px 0;border-top:1px solid var(--line)}
+.mini b{font-weight:600;font-size:.95rem}
+.mini span{display:block;color:var(--muted);font-size:.85rem}
+
+/* testimonials */
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.quote{padding:34px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.quote blockquote{font-family:var(--serif);font-size:1.22rem;line-height:1.5;letter-spacing:-.005em;margin-bottom:24px}
+.quote blockquote::before{content:"“";display:block;font-size:3rem;line-height:.6;color:var(--accent);margin-bottom:10px}
+.who{display:flex;gap:12px;align-items:center;font-size:.88rem}
+.who i{width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-style:normal;font-weight:600}
+.who span{display:block;color:var(--muted)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:72px}
+.mail{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.2rem);border-bottom:1px solid var(--text);display:inline-block;margin:22px 0 28px;letter-spacing:-.01em;transition:color .2s,border-color .2s}
+.mail:hover{color:var(--accent);border-color:var(--accent)}
+.social{display:flex;gap:22px;flex-wrap:wrap;font-size:.92rem;color:var(--muted)}
+.social a{border-bottom:1px solid var(--line)}.social a:hover{color:var(--text);border-color:var(--text)}
+form{display:grid;gap:18px}
+label{display:grid;gap:6px;font-size:.82rem;font-weight:600;color:var(--muted)}
+input,select,textarea{font:inherit;font-size:.95rem;color:var(--text);background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 0;border-radius:0}
+select option{color:#151513}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--text)}
+textarea{min-height:110px;resize:vertical}
+.fmsg{font-size:.88rem;color:#3a9d5d;min-height:1.3em}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+/* galleries */
+.banner{width:100%;border-radius:var(--r);margin-bottom:44px;aspect-ratio:21/9;object-fit:cover}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px 18px}
+.gallery.wide{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.gitem{background:none;border:0;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.gitem[hidden]{display:none}
+.gitem img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--line);transition:transform .35s,box-shadow .35s}
+.gallery.wide .gitem img{aspect-ratio:16/10}
+.gitem:hover img{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.14)}
+.gitem span{display:block;font-size:.8rem;color:var(--muted);margin-top:8px;line-height:1.4}
+#lb{width:min(1100px,96vw);max-height:96vh;background:#0e0e0d;color:#f1f0ec;border-radius:12px;overflow:hidden}
+#lb[open]{display:flex;flex-direction:column}
+#lb .lbhead,#lb .lbfoot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;font-size:.88rem}
+#lb .lbfoot span{text-align:center;flex:1}
+#lb img{width:100%;max-height:76vh;object-fit:contain;background:#000}
+#lb .icon{color:#f1f0ec;border-color:#444;background:transparent;flex:none}
+#lb .icon:hover{border-color:#f1f0ec}
+/* ===== Mario-style game layer ===== */
+.coinct{font-size:.85rem;font-variant-numeric:tabular-nums;color:var(--muted);padding:0 4px;white-space:nowrap}
+body:not(.game-on) #game,body:not(.game-on) .qblock,body:not(.game-on) .coinct,body:not(.game-on) .clouds,body:not(.game-on) #gtoast{display:none}
+body.game-on footer{padding-bottom:90px}
+.clouds{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.cloud{position:absolute;left:-220px;width:110px;height:30px;border-radius:30px;background:var(--cloud);animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cloud::before{width:44px;height:44px;left:16px;top:-22px}.cloud::after{width:34px;height:34px;left:50px;top:-14px}
+@keyframes drift{to{transform:translateX(calc(100vw + 440px))}}
+#game{position:fixed;left:0;right:0;bottom:0;height:140px;z-index:40;pointer-events:none}
+.ground{position:absolute;left:0;right:0;bottom:0;height:22px;pointer-events:auto;cursor:pointer;
+  background:repeating-linear-gradient(90deg,transparent 0 31px,rgba(0,0,0,.22) 31px 32px),linear-gradient(#4aa03e 0 4px,#6b3412 4px 5px,#c0562a 5px 100%)}
+#runner{position:absolute;left:0;bottom:22px;width:42px;height:48px;pointer-events:auto;cursor:pointer;will-change:transform}
+#runner .spr{width:42px;height:48px}
+#runner svg{display:block;width:42px;height:48px;image-rendering:pixelated;animation:drop .9s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes drop{from{transform:translateY(-320px)}}
+#runner .lb{visibility:hidden}
+#runner.running .la{animation:legA .26s steps(1) infinite}
+#runner.running .lb{animation:legB .26s steps(1) infinite}
+@keyframes legA{50%{visibility:hidden}}
+@keyframes legB{50%{visibility:visible}}
+.gcoin{position:absolute;bottom:66px;width:20px;height:24px;margin-left:-10px;border-radius:50%;background:#f5b800;border:2px solid #b27a00;box-shadow:inset -4px 0 0 #ffd84a;animation:spin 1.3s linear infinite}
+@keyframes spin{50%{transform:scaleX(.25)}}
+.gcoin.got{animation:gotc .5s ease-out forwards;pointer-events:none}
+@keyframes gotc{to{transform:translateY(-44px) scale(1.2);opacity:0}}
+.flag{position:absolute;right:26px;bottom:22px;width:3px;height:96px;background:#9a9a92}
+.flag::before{content:"";position:absolute;top:-6px;left:-3px;width:9px;height:9px;border-radius:50%;background:#e5b200}
+.flag::after{content:"";position:absolute;right:3px;top:4px;border-right:34px solid var(--accent);border-top:11px solid transparent;border-bottom:11px solid transparent;transform-origin:right center;animation:wave 2s ease-in-out infinite}
+@keyframes wave{50%{transform:skewY(6deg)}}
+.qblock{display:inline-grid;place-items:center;width:26px;height:26px;margin-left:10px;vertical-align:middle;background:#f2b01e;border:2px solid #7a4a00;border-radius:3px;color:#7a4a00;font:800 .8rem var(--sans);letter-spacing:0;cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);animation:bob 2.2s ease-in-out infinite}
+.qblock:hover{filter:brightness(1.1)}
+.qblock.used{background:#a9835a;border-color:#6a4a2a;color:#6a4a2a;animation:none;cursor:default}
+.qblock.hit{animation:hit .3s}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@keyframes hit{40%{transform:translateY(-10px)}}
+#gtoast{position:fixed;left:50%;bottom:108px;transform:translate(-50%,16px);opacity:0;background:var(--text);color:var(--bg);padding:12px 22px;border-radius:999px;font-size:.88rem;z-index:60;max-width:min(580px,90vw);text-align:center;transition:opacity .3s,transform .3s;pointer-events:none}
+#gtoast.show{opacity:1;transform:translate(-50%,0)}
+.pop{position:fixed;z-index:60;pointer-events:none;font-size:1.3rem;animation:popc .8s ease-out forwards}
+@keyframes popc{to{transform:translateY(-60px);opacity:0}}
+/* case study dialog */
+dialog{border:0;background:var(--bg);color:var(--text);width:min(900px,94vw);max-height:92vh;margin:auto;border-radius:14px;padding:0;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.28)}
+dialog::backdrop{background:rgba(15,15,13,.55);backdrop-filter:blur(3px)}
+dialog[open]{animation:pop .3s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.dlg{padding:36px 40px 44px}
+.close{position:sticky;top:12px;float:right;margin:12px 12px 0 0;z-index:2;background:var(--bg)}
+.dlg h2{margin:8px 0 14px}
+.dlg .hero-img{border-radius:var(--r);overflow:hidden;margin:26px 0;background:var(--line)}
+.dlg .hero-img{background:#0e0e0d;text-align:center}.dlg .hero-img img{width:auto;max-width:100%;max-height:70vh;margin:0 auto;object-fit:contain}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:22px 0}
+.info b{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.info span{font-size:.93rem}
+.cs{display:grid;grid-template-columns:150px 1fr;gap:12px 32px;margin:26px 0}
+.cs h4{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:5px}
+.cs p{color:var(--muted)}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:14px 0 28px}
+.res{padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.res b{display:block;font-family:var(--serif);font-weight:500;font-size:2rem;color:var(--accent)}
+.res span{font-size:.85rem;color:var(--muted)}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+@media (max-width:900px){
+  .hero,.about,.contact,.twocol,.quotes{grid-template-columns:1fr;gap:40px}
+  .hero{padding-top:48px}
+  .portrait{max-width:340px}
+  .about .portrait{position:static}
+  .facts{grid-template-columns:1fr 1fr}.fact:nth-child(3){border-left:0;padding-left:0}.fact:nth-child(n+3){border-top:1px solid var(--line)}
+  .cols{grid-template-columns:1fr}.col,.col+.col{padding:28px 0 8px;border-left:0}.col+.col{border-top:1px solid var(--line)}
+  .steps{grid-template-columns:1fr 1fr}
+  .row{grid-template-columns:1fr;gap:6px}
+  section{padding:72px 0}
+  .menu{display:block}
+  .links{position:absolute;top:70px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:8px 28px 16px;display:none}
+  .links.open{display:flex}.links a{display:block;padding:12px 0}
+  .tools .btn{display:none}
+  .info{grid-template-columns:1fr 1fr}.results{grid-template-columns:1fr}
+  .cs{grid-template-columns:1fr;gap:4px}
+  .dlg{padding:24px 22px 32px}
+}
+@media (max-width:640px){.work{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+@media print{header,.notice,.tools,.cta,form{display:none}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="clouds" aria-hidden="true"><i class="cloud" style="top:12%;animation-duration:85s;animation-delay:-20s"></i><i class="cloud" style="top:30%;animation-duration:115s;animation-delay:-70s"></i><i class="cloud" style="top:56%;animation-duration:100s;animation-delay:-45s"></i><i class="cloud" style="top:74%;animation-duration:135s;animation-delay:-10s"></i></div>
+
+<header id="hdr">
+  <nav class="wrap" aria-label="Main">
+    <a href="#top" class="brand">Jarry Diaz Mario</a>
+    <ul class="links" id="links">
+      <li><a href="#work">Highlights</a></li>
+      <li><a href="#services">Expertise</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#certificates">Credentials</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="tools">
+      <span class="coinct" id="coinct" title="Coins collected">🪙 0/12</span>
+      <a class="btn sm ghost" href="resume.pdf" download>Résumé ↓</a>
+      <button class="icon" id="theme" aria-label="Toggle dark mode">◐</button>
+      <button class="icon" id="gametoggle" aria-label="Toggle game mode" aria-pressed="true" title="Game mode on/off">🎮</button>
+      <button class="icon menu" id="menu" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <div class="reveal">
+        <div class="status"><i></i> Quezon City, Philippines · IT Staff, Software Development <button class="qblock" data-fact="Fun fact: my IT career started with an internship at Toyota Cubao in 2019." aria-label="Question block: hit for a fun fact">?</button></div>
+        <h1>Keeping technology <em>running</em> and helping people use it well.</h1>
+        <p class="lead">I'm Jarry, an IT professional with seven years in technical support and IT instruction, now building software at St. Joseph Fish Brokerage. I pair hands-on infrastructure skills with cloud and AI training.</p>
+        <div class="cta">
+          <a class="btn" href="#work">View highlights</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="portrait reveal"><img src="images/profile.jpg" alt="Portrait of Jarry Diaz Mario"></div>
+    </div>
+    <div class="facts reveal">
+      <div class="fact"><b data-count="7">0</b><span>Years in IT instruction &amp; support</span></div>
+      <div class="fact"><b data-count="3" data-suffix="">0</b><span>Workplace awards, 2024–2025</span></div>
+      <div class="fact"><b data-count="43" data-suffix="">0</b><span>Alibaba Cloud certificates</span></div>
+      <div class="fact"><b>BSIT</b><span>STI College Munoz EDSA</span></div>
+    </div>
+    <div class="clients reveal"><span class="label">Experience at</span><span>Gardner College</span><span>St. Joseph Fish Brokerage</span><span>Toyota Cubao</span></div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="label">Highlights <button class="qblock" data-fact="Fun fact: I've supervised the scoring at four pageants, from Manila Hotel to Okada Manila." aria-label="Question block: hit for a fun fact">?</button></div><h2>Roles, recognition and learning along the way</h2></div>
+        <div class="filters" role="group" aria-label="Filter projects" id="filters"></div>
+      </div>
+      <div class="work" id="work-grid"></div>
+    </div>
+  </section>
+
+  <section id="services" class="rule">
+    <div class="wrap">
+      <div class="head"><div><div class="label">Expertise</div><h2>What I can do for your team</h2></div></div>
+      <div class="cols reveal" id="services-cols"></div>
+    </div>
+  </section>
+
+  <section id="process" class="rule">
+    <div class="wrap">
+      <div class="head"><div><div class="label">Strengths</div><h2>How I like to work</h2></div></div>
+      <div class="steps reveal" id="steps"></div>
+    </div>
+  </section>
+
+  <section id="about" class="rule">
+    <div class="wrap about">
+      <div class="portrait reveal"><img src="images/profile.jpg" alt="Jarry Diaz Mario"></div>
+      <div class="reveal">
+        <div class="label">About <button class="qblock" data-fact="Fun fact: I'm learning to build a RAG chatbot with Qwen on Alibaba Cloud." aria-label="Question block: hit for a fun fact">?</button></div>
+        <p style="margin-top:14px">I keep systems running, and I help people get the most out of them.</p>
+        <p>For seven years at Gardner College I taught IT and handled technical support, from software and network installation to everyday troubleshooting. That work earned me three workplace recognitions and a role advising a student club.</p>
+        <p>Today I'm in software development at St. Joseph Fish Brokerage, using database skills and AI-assisted coding. I'm also building depth in cloud AI through a series of Alibaba Cloud courses. I'm looking for a dynamic, creative team where I can keep learning and contribute through innovation.</p>
+        <dl class="dl" id="facts-dl"></dl>
+        <div id="skills"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="rule">
+    <div class="wrap">
+      <div class="head"><div><div class="label">Experience</div><h2>Where I've worked</h2></div></div>
+      <div id="jobs" class="reveal"></div>
+      <div class="twocol reveal">
+        <div><div class="label" style="margin-bottom:14px">Education</div><div id="edu"></div></div>
+        <div><div class="label" style="margin-bottom:14px">Recognition &amp; events</div><div id="awards"></div></div>
+      </div>
+    </div>
+  </section>
+
+    <section id="certificates" class="rule">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="label">Credentials</div><h2>43 Alibaba Cloud certificates, plus badges and event attendance</h2></div>
+        <div class="filters" id="cert-filters" role="group" aria-label="Filter certificates"></div>
+      </div>
+      <p class="sub reveal">Alibaba Cloud Academy certificates, LabEx badges and a certificate of attendance from the IoT Conference and AI Philippine Expo. Click any item to view it full size.</p>
+      <div class="gallery" id="cert-grid"></div>
+    </div>
+  </section>
+
+  <section id="webinar" class="rule">
+    <div class="wrap">
+      <div class="head"><div><div class="label">Webinar · Oct 8, 2026</div><h2>Sophos Latest Cyber Threats Workshop</h2></div></div>
+      <img class="banner reveal" src="images/sophos-fusion.jpg" alt="Sophos Fusion">
+      <div class="twocol reveal" style="margin-top:0;margin-bottom:48px">
+        <p style="color:var(--muted)">I attended this Sophos session to deepen my knowledge of managed detection and response and firewall security. Below are the slides I captured on the topics covered.</p>
+        <ul class="pts" style="margin-top:0">
+          <li>Sophos Fusion: an AI-native cybersecurity defense system</li>
+          <li>Sophos MDR: 24/7 analyst coverage, with response actions across endpoint, firewall, identity and email</li>
+          <li>Sophos Firewall: XGS appliances, Flexiport modules, Standard vs Xstream protection</li>
+          <li>Deployment on hardware, virtual appliances and public cloud (AWS, Azure, Nutanix)</li>
+        </ul>
+      </div>
+      <div class="gallery wide" id="web-grid"></div>
+    </div>
+  </section>
+
+  <section id="contact" class="rule">
+    <div class="wrap contact">
+      <div class="reveal">
+        <div class="label">Contact <button class="qblock" data-fact="Fun fact: I build software with AI assistance, and this site was made that way too." aria-label="Question block: hit for a fun fact">?</button></div>
+        <h2>Interested in working together? Let's talk.</h2>
+        <a class="mail" href="#contact" data-email title="Click to reveal my email address">Click to reveal my email</a>
+        <p style="color:var(--muted);margin-bottom:22px">Based in Quezon City, Philippines. Character references are available on request.</p>
+        <div class="social"><a href="#contact" data-email>Email me</a><a href="resume.pdf" download>Download résumé</a></div>
+      </div>
+      <form id="form" class="reveal">
+        <label>Name <input name="name" required autocomplete="name"></label>
+        <label>Email <input name="email" type="email" required autocomplete="email"></label>
+        <label>Topic
+          <select name="type"><option>Job opportunity</option><option>IT support</option><option>Software development</option><option>Training / speaking</option><option>Something else</option></select>
+        </label>
+        <label>Message <textarea name="message" required></textarea></label>
+        <div><button class="btn" type="submit">Send message</button></div>
+        <div class="fmsg" id="fmsg" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Jarry Diaz Mario. All rights reserved.</span><a href="#top">Back to top ↑</a></div></footer>
+
+<div id="game" aria-hidden="true">
+  <div class="flag"></div>
+  <div class="ground" id="ground"></div>
+  <div id="runner" title="Click or press Space to jump"><div class="spr"><svg viewBox="0 0 14 16" shape-rendering="crispEdges">
+    <g fill="#d6261f"><rect x="3" y="0" width="7" height="1"/><rect x="2" y="1" width="10" height="1"/></g>
+    <g fill="#f4c28c"><rect x="3" y="2" width="7" height="3"/><rect x="10" y="3" width="1" height="1"/></g>
+    <g fill="#2a1408"><rect x="3" y="2" width="2" height="2"/><rect x="8" y="3" width="1" height="1"/><rect x="5" y="4" width="5" height="1"/></g>
+    <g fill="#d6261f"><rect x="2" y="5" width="9" height="3"/></g>
+    <g fill="#f4c28c"><rect x="1" y="6" width="1" height="2"/><rect x="11" y="6" width="1" height="2"/></g>
+    <g fill="#2447c9"><rect x="3" y="6" width="7" height="4"/></g>
+    <g fill="#ffd23f"><rect x="4" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/></g>
+    <g class="la"><g fill="#2447c9"><rect x="3" y="10" width="3" height="3"/><rect x="7" y="10" width="3" height="3"/></g><g fill="#6a3a14"><rect x="2" y="13" width="4" height="2"/><rect x="7" y="13" width="4" height="2"/></g></g>
+    <g class="lb"><g fill="#2447c9"><rect x="4" y="10" width="2" height="3"/><rect x="7" y="10" width="2" height="3"/></g><g fill="#6a3a14"><rect x="3" y="13" width="3" height="2"/><rect x="8" y="13" width="3" height="2"/></g></g>
+  </svg></div></div>
+</div>
+<dialog id="lb" aria-label="Image viewer">
+  <div class="lbhead"><span id="lb-count"></span><button class="icon" id="lb-close" aria-label="Close viewer">✕</button></div>
+  <img id="lb-img" alt="">
+  <div class="lbfoot"><button class="icon" id="lb-prev" aria-label="Previous">←</button><span id="lb-cap"></span><button class="icon" id="lb-next" aria-label="Next">→</button></div>
+</dialog>
+<div id="gtoast" role="status" aria-live="polite"></div>
+
+<dialog id="dlg" aria-label="Case study"></dialog>
+
+<script>
+/* ============ EDIT YOUR CONTENT HERE ============ */
+const projects=[
+ {id:1,img:"images/gardner-college.jpg",fit:"contain",cat:"Work",badge:"7 years",title:"IT Instruction & Technical Support",org:"Gardner College",role:"IT Instructor / Technical Support",period:"Jun 2019 — May 2026",
+  summary:"Seven years teaching IT and keeping the campus's technology running.",tags:["Teaching","Troubleshooting","Networks"],
+  overview:"At Gardner College (formerly Informatics International College) in Diliman, Quezon City, I combined classroom instruction with day-to-day technical support.",
+  points:["Installed and maintained software and network equipment","Troubleshot computers and resolved user issues","Taught IT subjects and supported students' practical work","Advised the CoreTech School Club (Jul 2023 — Dec 2025)"],
+  stats:[["7 yrs","In the role"],["3","Awards, 2024–2025"],["2023–25","Club adviser"]]},
+ {id:2,img:"images/st-joseph.jpg",fit:"contain",cat:"Work",badge:"Now",title:"Software Development",org:"St. Joseph Fish Brokerage, Inc.",role:"IT Staff (Software Development)",period:"May 2026 — Present",
+  summary:"Building and maintaining software for a Navotas-based fish brokerage.",tags:["Software development","AI-assisted coding","Databases"],
+  overview:"My current role: software development and IT support at St. Joseph Fish Brokerage in Navotas City.",
+  points:["Develop internal software and tools","Use AI-assisted coding (Claude) to prototype and iterate faster","Manage and work with databases","Bring networking know-how: Sophos firewall policy, domain and DHCP configuration"],
+  stats:[["Present","Current role"],["AI","Assisted development"],["Sophos","Firewall & policy"]]},
+ {id:3,img:"images/alibaba-cloud.jpg",fit:"contain",cat:"Learning",badge:"43",title:"Alibaba Cloud Certifications",org:"Alibaba Cloud Academy",role:"Certificate holder",period:"Certified",
+  summary:"Forty-three courses across generative AI, data, cloud and security.",tags:["Generative AI","Data","Cloud","Security"],
+  overview:"A large body of Alibaba Cloud Academy coursework, from AI Journey with Alibaba Cloud to DevOps, ECS, networking and cybersecurity. Every certificate is in the Credentials section below.",
+  points:["Generative AI: Model Studio, Qwen RAG chatbots, DeepSeek on PAI EAS, prompt engineering, vibe coding","Data: MaxCompute and DataWorks pipelines, DataV, Quick BI, PAI analysis, Tair","Cloud: ECS setup and optimization, Auto Scaling, DevOps, Simple Log Service","Security and networking: phishing defence, DNS, routing and switching, cybersecurity basics"],
+  stats:[["43","Certificates"],["19","AI & ML courses"],["6","Security & networking"]]},
+ {id:4,img:"images/gardner-college.jpg",fit:"contain",cat:"Recognition",badge:"3",title:"Awards at Gardner College",org:"Gardner College",role:"Awardee",period:"2024 — 2025",
+  summary:"Recognised for outstanding service, innovation and technical work.",tags:["Service","Innovation","Technical"],
+  overview:"Three recognitions from Gardner College for my work in student services and technical support.",
+  points:["Most Outstanding Services Officer & Student Services — Dec 15, 2025, Pasig City","Innovative Employee — Dec 16, 2025, Pasig City","Most Outstanding Technical Service — Dec 17, 2024"],
+  stats:[["3","Awards"],["2024","First award"],["2025","Latest award"]]},
+ {id:5,img:"images/coretech.jpg",cat:"Leadership",badge:"2023–25",title:"CoreTech School Club Adviser",org:"Gardner College",role:"Club Adviser",period:"Jul 2023 — Dec 2025",
+  summary:"Guided a student club for two and a half years.",tags:["Mentoring","Leadership"],
+  overview:"Served as adviser to the CoreTech School Club at Gardner College.",
+  points:["Advised and mentored student members","Supported club activities and its branding (see the club poster above)","Strengthened my communication and organising skills"],
+  stats:[["2.5 yrs","As adviser"],["2023","Started"],["2025","Completed"]]},
+ {id:6,img:"images/noble-queen.jpg",fit:"contain",cat:"Leadership",badge:"4",title:"Event Tabulation Supervisor",org:"Pageants & events",role:"Tabulation Supervisor",period:"2019 — 2025",
+  summary:"Supervised scoring and tabulation for four pageants.",tags:["Accuracy","Supervision"],
+  overview:"Trusted to supervise accurate scoring and tabulation at live events.",
+  points:["Noble Queen of the Universe — Manila Hotel, Dec 1, 2019","Noble Queen of the Universe — Novotel, Dec 12, 2023","Miss Barangay Bagong Pag-asa — Mar 29, 2025","Noble Queen of the Universe 2025 — Okada Manila, Dec 4, 2025"],
+  stats:[["4","Events supervised"],["2019","First event"],["2025","Latest event"]]},
+ {id:7,img:"images/sophos-fusion.jpg",pos:50,cat:"Learning",badge:"Sophos",title:"Sophos Cyber Threats Workshop",org:"Sophos webinar",role:"Attendee",period:"Oct 8, 2026",
+  summary:"A webinar on Sophos Fusion, MDR and the XGS firewall range.",tags:["Cybersecurity","MDR","Firewall"],
+  overview:"I attended Sophos' Latest Cyber Threats Workshop and kept slide screenshots of the key topics, shown in the Webinar section below.",
+  points:["Sophos Fusion: an AI-native cybersecurity defense system","Sophos MDR: 24/7 analyst coverage and response actions across endpoint, firewall, identity and email","Sophos Firewall: XGS appliances, Flexiport modules and subscription tiers"],
+  stats:[["22","Slides captured"],["MDR","Managed detection & response"],["XGS","Firewall range"]]},
+ {id:8,img:"images/iot-conference.jpg",pos:55,cat:"Learning",badge:"AI Expo",title:"IoT Conference & AI Philippine Expo",org:"Redwizard Event Technology & Packetworx",role:"Guest (both days)",period:"Nov 10–11, 2026",
+  summary:"Attended the Internet of Things Conference 2026 and the 1st AI Philippine Expo.",tags:["AI","IoT","Industry event"],
+  overview:"Attended both days of the Internet of Things Conference 2026 and the 1st AI Philippine Expo at Megatrade Hall, SM Megamall, Mandaluyong, and received a certificate of attendance on November 11, 2026.",
+  points:["Two days of talks and exhibits on AI and the Internet of Things","Held at Megatrade Hall, SM Megamall","Certificate of attendance is in the Credentials section"],
+  stats:[["2","Days attended"],["1st","AI Philippine Expo"],["2026","Year"]]},
+ {id:9,img:"certificates/linux-webinar.jpg",fit:"contain",cat:"Learning",badge:"Linux",title:"Intro to Linux OS Fundamentals Webinar",org:"Ethel Programming Computer Programming Services",role:"Participant",period:"May 19, 2026",
+  summary:"A one-hour Google Meet webinar on Linux operating system fundamentals.",tags:["Linux","Operating systems","Webinar"],
+  overview:"Took part in a one-hour webinar, Introduction to Linux Operating System Fundamentals, held via Google Meet and organised by Ethel Programming Computer Programming Services. The certificate of participation is in the Credentials section.",
+  points:["Linux operating system fundamentals","Held online via Google Meet","Recognised for active involvement and contribution to the event"],
+  stats:[["1 hr","Webinar"],["May 19","2026"],["Linux","Topic"]]}
+];
+const services=[
+ {t:"Technical support & infrastructure",d:"Keeping people and systems productive.",l:["Software installation","Network installation","Computer troubleshooting","Microsoft 365 & Office support","Sophos firewall & policy"]},
+ {t:"Software development",d:"Practical tools built with modern, AI-assisted workflows.",l:["Internal software & tools","Database management","Vibe coding with Claude AI","Data & dashboards"]},
+ {t:"IT instruction & training",d:"Clear, patient teaching for students and staff.",l:["Classroom instruction","Hands-on technical coaching","Student club advising","Adobe & MS Office skills"]}
+];
+const steps=[["Good decisions","I weigh the options and choose what works best for the team."],["Clear communication","I explain technical issues in plain language."],["Organised strategy","I plan the work so nothing is left to chance."],["Reliable delivery","On-time, dependable and well presented."]];
+const factsList=[["Location","Quezon City, Philippines"],["Currently","IT Staff, St. Joseph Fish Brokerage"],["Education","BS Information Technology, STI College"],["Focus","Technical support, networking, software, cloud AI"]];
+const skills={"Technical":["Software installation","Network installation","Computer troubleshooting","Domain & DHCP configuration","Sophos firewall & policy","Database management"],"Software & AI":["Vibe coding with Claude AI","Microsoft 365","MS Office","Adobe tools"],"Alibaba Cloud":["Generative AI","Model Studio & Qwen","RAG chatbots","MaxCompute & DataWorks","PAI analysis","Big data"]};
+const jobs=[
+ {when:"May 2026 — Present",role:"IT Staff (Software Development)",co:"St. Joseph Fish Brokerage, Inc. · Navotas City",d:"Software development and IT support for a fish brokerage.",b:["Build internal software and work with databases","Use AI-assisted coding with Claude to move faster"]},
+ {when:"Jun 2019 — May 2026",role:"IT Instructor / Technical Support",co:"Gardner College (formerly Informatics International College) · Quezon City",d:"Taught IT and provided technical support across the college.",b:["Software and network installation, computer troubleshooting","CoreTech School Club adviser, Jul 2023 — Dec 2025","Awarded Most Outstanding Technical Service (2024) and Innovative Employee (2025)"]},
+ {when:"Apr — Jun 2019",role:"Technical Support (Intern Training)",co:"Toyota Cubao · Pasay City",d:"Internship in technical support."}
+];
+const edu=[["BS Information Technology","STI College Munoz EDSA · 2016 — 2019"],["BS Information Technology (first years)","Informatics College Diliman · 2014 — 2016"],["Secondary","Quezon City Christ is Lord Academy · 2010 — 2014"],["Elementary","Project 6 Elementary School · 2004 — 2010"]];
+const awards=[["Most Outstanding Services Officer & Student Services","Gardner College · Dec 2025"],["Innovative Employee","Gardner College · Dec 2025"],["Most Outstanding Technical Service","Gardner College · Dec 2024"],["IoT Conference 2026 & 1st AI Philippine Expo (guest, both days)","SM Megamall · Nov 10–11, 2026"]];
+/* ================================================== */
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* theme */
+const root=document.documentElement;
+const setTheme=m=>{root.dataset.theme=m;$('#theme').textContent=m==='dark'?'○':'◐';store.set('theme',m)};
+setTheme(store.get('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+$('#theme').onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
+
+/* nav */
+$('#menu').onclick=e=>{const o=$('#links').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)};
+$$('#links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('open'));
+addEventListener('scroll',()=>$('#hdr').classList.toggle('scrolled',scrollY>8),{passive:true});
+
+/* work */
+const cats=['All',...new Set(projects.map(p=>p.cat))];
+$('#filters').innerHTML=cats.map((c,i)=>`<button class="chip" aria-pressed="${i===0}" data-c="${c}">${c}</button>`).join('');
+$('#work-grid').innerHTML=projects.map(p=>`<button class="proj reveal" data-id="${p.id}" data-c="${p.cat}" aria-label="Open details: ${esc(p.title)}">
+  ${p.img?`<div class="img"${p.fit?' style="background:#fff"':''}><img src="${p.img}" alt="${esc(p.title)} logo" style="object-fit:${p.fit||'cover'};object-position:50% ${p.pos||38}%"></div>`:`<div class="img tile t${p.id%4}"><span>${esc(p.badge)}</span><small>${esc(p.org)}</small></div>`}
+  <div class="meta"><span>${p.cat}</span><span>${esc(p.period)}</span></div>
+  <h3>${esc(p.title)} <span>→</span></h3><p>${esc(p.summary)}</p>
+  <div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></button>`).join('');
+$$('.chip').forEach(b=>b.onclick=()=>{
+  $$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $$('.proj').forEach(c=>c.hidden=b.dataset.c!=='All'&&c.dataset.c!==b.dataset.c);
+});
+
+/* case study dialog */
+const dlg=$('#dlg');
+function openCase(id){
+  const p=projects.find(x=>x.id==id);
+  dlg.innerHTML=`<button class="icon close" aria-label="Close details" onclick="dlg.close()">✕</button><div class="dlg">
+   <div class="label">${p.cat} · ${esc(p.period)}</div><h2>${esc(p.title)}</h2><p style="color:var(--muted);font-size:1.05rem;max-width:620px">${esc(p.summary)}</p>
+   ${p.img?`<div class="hero-img"><img src="${p.img}" alt="${esc(p.title)} logo"></div>`:`<div class="tile t${p.id%4}"><span>${esc(p.badge)}</span><small>${esc(p.org)}</small></div>`}
+   <div class="info"><div><b>Organization</b><span>${esc(p.org)}</span></div><div><b>Role</b><span>${esc(p.role)}</span></div><div><b>Period</b><span>${esc(p.period)}</span></div></div>
+   <div class="cs"><h4>Overview</h4><p>${esc(p.overview)}</p><h4>Highlights</h4><ul class="pts">${p.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+   <div class="label">At a glance</div>
+   <div class="results">${p.stats.map(r=>`<div class="res"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('')}</div>
+   <a class="btn" href="#contact" onclick="dlg.close()">Get in touch</a></div>`;
+  dlg.showModal();dlg.scrollTop=0;
+}
+$('#work-grid').addEventListener('click',e=>{const b=e.target.closest('.proj');if(b)openCase(b.dataset.id)});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* services, process, about, experience, quotes */
+$('#services-cols').innerHTML=services.map((s,i)=>`<div class="col"><small>0${i+1}</small><h3>${s.t}</h3><p>${s.d}</p><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+$('#steps').innerHTML=steps.map(s=>`<div class="step"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+$('#facts-dl').innerHTML=factsList.map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('');
+$('#skills').innerHTML=Object.entries(skills).map(([k,v])=>`<div class="skillgroup"><div class="label">${k}</div><div class="pills">${v.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+$('#jobs').innerHTML=jobs.map(j=>`<div class="row"><div class="when">${j.when}</div><div><h3>${j.role}</h3><div class="where">${j.co}</div><p>${j.d}</p>${j.b?`<ul>${j.b.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div></div>`).join('');
+$('#edu').innerHTML=edu.map(e=>`<div class="mini"><b>${e[0]}</b><span>${e[1]}</span></div>`).join('');
+$('#awards').innerHTML=awards.map(e=>`<div class="mini"><b>${e[0]}</b><span>${e[1]}</span></div>`).join('');
+
+/* reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(n=>{
+    const to=+n.dataset.count,suf=n.dataset.suffix||'+';let v=0;(function step(){v+=Math.ceil(to/28);n.textContent=Math.min(v,to)+suf;if(v<to)setTimeout(step,30)})();
+  });
+  io.unobserve(e.target);
+}),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+
+/* nav highlight */
+const spy=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting)$$('#links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));
+}),{rootMargin:'-45% 0px -50% 0px'});
+$$('main section').forEach(s=>spy.observe(s));
+
+/* email address is assembled here, not written in the page, so bots can't scrape it */
+const EM=['jd.mario21','gmail.com'].join('@');
+$$('[data-email]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  if(a.classList.contains('mail')&&!a.dataset.shown){a.textContent=EM;a.href='mailto:'+EM;a.dataset.shown='1'}
+  else location.href='mailto:'+EM;
+}));
+/* contact form: opens the visitor's email app with the message pre-filled (no server needed) */
+$('#form').onsubmit=e=>{
+  e.preventDefault();
+  const f=Object.fromEntries(new FormData(e.target));
+  const body=f.message+'\n\n— '+f.name+' ('+f.email+')';
+  window.gameToast&&gameToast('1-UP! Opening your email app 🍄');
+  location.href='mailto:'+EM+'?subject='+encodeURIComponent('Portfolio enquiry: '+f.type)+'&body='+encodeURIComponent(body);
+  $('#fmsg').textContent='Opening your email app. If nothing opens, write to '+EM+'.';
+};
+$('#yr').textContent=new Date().getFullYear();
+
+/* ===== Credentials & webinar galleries ===== */
+const certs=[["AI Journey with Alibaba Cloud","AI & ML"],["Dive Into Generative AI","AI & ML"],["Model Studio Fundamentals","AI & ML"],["Getting to Know Generative AI and its Concepts","AI & ML"],["Getting to Know Basic Services of Alibaba Cloud","Cloud"],["Alibaba Cloud Fundamental Training","Cloud"],["How to Set Up DataV and Create Dashboard","Data"],["Setting Up a Data Integration Pipeline with MaxCompute and DataWorks","Data"],["Career Advancement in AI and Machine Learning","AI & ML"],["AI in Education","AI & ML"],["Ethical Considerations in AI and Generative AI Development","AI & ML"],["Introduction to Alibaba Cloud Big Data","Data"],["Using Effective Prompts to Generate Quality Outputs","AI & ML"],["How to Set Up and Manage Tair","Data"],["Building a Custom Chatbot with RAG in Model Studio Using Qwen","AI & ML"],["Advanced Data Analysis with PAI","Data"],["How to Set Up DataWorks for Migration","Data"],["Getting to Know Model Studio","AI & ML"],["Unlocking the Value of Data in the AI Field","Data"],["Next-Gen Chatbots: Create with Ease Using Alibaba Cloud Model Studio","AI & ML"],["Evaluating Machine Learning Models: Key Metrics for Performance Assessment","AI & ML"],["Active Learning for Efficient Data Labeling","AI & ML"],["Foundations of Neural Networks: From Theory to Practical Application","AI & ML"],["Unlocking the Power of Words: An In-Depth Journey into NLP","AI & ML"],["Don't Take the Bait: Identifying and Defeating Phishing Attacks","Security & Networking"],["Your First Step into Networking: From Basics to Alibaba Cloud Solutions","Security & Networking"],["Role of DNS in Networking","Security & Networking"],["Introduction to Cybersecurity","Security & Networking"],["Alibaba Cloud Workspace","Cloud"],["Basics of Routing and Switching with Alibaba Cloud","Security & Networking"],["Getting Started with DeepSeek on Alibaba Cloud (PAI EAS)","AI & ML"],["Guard Your Network: Essential Security Practices for Alibaba Cloud","Security & Networking"],["Introduction to DevOps on Alibaba Cloud","Cloud"],["Data Visualization with Quick BI","Data"],["Mastering Alibaba Cloud ECS: From Setup to Optimization","Cloud"],["Boost Your Cloud ROI: Master ECS Setup & Optimization in 60 mins","Cloud"],["Optimizing Workloads with Alibaba Cloud Auto Scaling","Cloud"],["Build Your Own Personal AI Chatbot for Your Websites in 60 mins","AI & ML"],["Vibe Coding Pro: Elevate Your Skills with AI-Driven Coding","AI & ML"],["Video Production & Media Storage on the Cloud","Cloud"],["Simple Log Service (SLS)","Cloud"],["Live AI Avatar Agent for Your Website in 60 Minutes","AI & ML"],["Cloud-Powered Data Analytics: Unleashing the Power of ECS","Data"]];
+const certItems=certs.map((c,i)=>({t:c[0],c:c[1],src:'certificates/cert-'+String(i+1).padStart(2,'0')+'.jpg',th:'certificates/thumb-'+String(i+1).padStart(2,'0')+'.jpg'}));
+certItems.push({t:"LabEx badges",c:"Badges",src:'certificates/labex-badges.jpg',th:'certificates/thumb-labex.jpg'});
+certItems.push({t:"Certificate of Participation: Introduction to Linux Operating System Fundamentals (webinar, May 19, 2026)",c:"Events",src:'certificates/linux-webinar.jpg',th:'certificates/thumb-linux-webinar.jpg'});
+certItems.push({t:"Certificate of Attendance: IoT Conference 2026 & 1st AI Philippine Expo",c:"Events",src:'certificates/ai-expo.jpg',th:'certificates/thumb-ai-expo.jpg'});
+const slides=["Sophos Fusion: AI-native cybersecurity defense system","Not a platform. Not a stack. A defense system.","Sophos Fusion architecture","Four outcomes. One fully managed service.","The architecture that makes it possible","AI-augmented MDR service workflow","A trusted edge in the AI era","24/7 global analyst coverage","Vendor-agnostic by design","Expansive threat response actions","Sophos MDR service tiers","Security operations portfolio overview","Service expansion opportunities","Benefits of Sophos MDR","Sophos Firewall: base features","Sophos Firewall: features and threat prevention","Firewall deployment options","XGS series appliances","Flexiport modules","Sophos Firewall subscriptions","AI-native cybersecurity defense system portfolio","Renewal protects continuity"];
+const webItems=slides.map((t,i)=>({t,c:'All',src:'webinar/shot-'+String(i+1).padStart(2,'0')+'.jpg',th:'webinar/thumb-'+String(i+1).padStart(2,'0')+'.jpg'}));
+function grid(el,items){
+  el.innerHTML=items.map((it,n)=>`<button class="gitem" data-n="${n}" data-c="${esc(it.c)}" aria-label="View: ${esc(it.t)}"><img src="${it.th}" alt="${esc(it.t)}"><span>${esc(it.t)}</span></button>`).join('');
+  el.addEventListener('click',e=>{const b=e.target.closest('.gitem');if(b)openLb(items,+b.dataset.n)});
+}
+const lb=$('#lb');let lbItems=[],lbI=0;
+function showLb(){const it=lbItems[lbI];$('#lb-img').src=it.src;$('#lb-img').alt=it.t;$('#lb-cap').textContent=it.t;$('#lb-count').textContent=(lbI+1)+' / '+lbItems.length}
+function stepLb(d){lbI=(lbI+d+lbItems.length)%lbItems.length;showLb()}
+function openLb(items,n){lbItems=items;lbI=n;showLb();lb.showModal()}
+$('#lb-close').onclick=()=>lb.close();$('#lb-prev').onclick=()=>stepLb(-1);$('#lb-next').onclick=()=>stepLb(1);
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+addEventListener('keydown',e=>{if(!lb.open)return;if(e.key==='ArrowRight')stepLb(1);if(e.key==='ArrowLeft')stepLb(-1)});
+grid($('#cert-grid'),certItems);grid($('#web-grid'),webItems);
+const ccats=['All',...new Set(certItems.map(c=>c.c))];
+$('#cert-filters').innerHTML=ccats.map((c,i)=>`<button class="chip" aria-pressed="${i===0}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+$$('#cert-filters .chip').forEach(b=>b.onclick=()=>{
+  $$('#cert-filters .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $$('#cert-grid .gitem').forEach(g=>g.hidden=b.dataset.c!=='All'&&g.dataset.c!==b.dataset.c);
+});
+
+/* ===== Mario-style mini game (toggle with the 🎮 button) ===== */
+(function(){
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const strip=$('#game'),runner=$('#runner'),spr=runner.firstElementChild,ct=$('#coinct'),tg=$('#gametoggle'),tt=$('#gtoast');
+  const AIR=[.07,.18,.29,.41,.53,.65,.77,.89],blocks=$$('.qblock'),TOTAL=AIR.length+blocks.length;
+  const saved=store.get('game');
+  let on=saved!==null?saved==='1':!reduce;
+  let got=0,x=0,tx=0,y=0,vy=0,face=1,cleared=false,W=innerWidth,last=performance.now(),tm=0,running=false;
+  const coins=AIR.map(p=>{const d=document.createElement('div');d.className='gcoin';d.dataset.p=p;strip.appendChild(d);return d});
+  const maxX=()=>Math.max(80,W-100), px=p=>10+p*(maxX()-10);
+  function layout(){W=innerWidth;coins.forEach(d=>d.style.left=(px(d.dataset.p)+21)+'px')}
+  function count(){ct.textContent='🪙 '+got+'/'+TOTAL}
+  function toast(msg,ms=3200){tt.textContent=msg;tt.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>tt.classList.remove('show'),ms)}
+  window.gameToast=m=>{if(on)toast(m)};
+  function won(){if(got===TOTAL)toast('Perfect run! All '+TOTAL+' coins collected 🍄 1-UP!',5000)}
+  function collect(d){d.classList.add('got');got++;count();if(got===TOTAL)won()}
+  function jump(){if(on&&y===0&&vy===0)vy=520}
+  function frame(t){
+    if(!on){running=false;return}
+    const dt=Math.min(.05,(t-last)/1000);last=t;
+    const h=Math.max(1,document.documentElement.scrollHeight-innerHeight),p=Math.min(1,scrollY/h);
+    tx=px(p);const dx=tx-x;if(Math.abs(dx)>.5)face=dx>0?1:-1;
+    x+=dx*Math.min(1,dt*9);
+    if(y>0||vy>0){vy-=1800*dt;y+=vy*dt;if(y<=0){y=0;vy=0}}
+    runner.style.transform='translate('+x.toFixed(1)+'px,'+(-y).toFixed(1)+'px)';
+    spr.style.transform='scaleX('+face+')';
+    runner.classList.toggle('running',Math.abs(dx)>3&&y===0);
+    coins.forEach(d=>{if(d.classList.contains('got'))return;
+      if(y>6&&Math.abs(x-px(d.dataset.p))<30)collect(d)});
+    if(!cleared&&p>.985&&Math.abs(dx)<24){cleared=true;toast('Course clear! You collected '+got+' of '+TOTAL+' coins 🚩',4500)}
+    if(p<.9)cleared=false;
+    requestAnimationFrame(frame);
+  }
+  function setOn(v,first){
+    on=v;store.set('game',v?'1':'0');document.body.classList.toggle('game-on',v);tg.setAttribute('aria-pressed',v);
+    if(v){layout();last=performance.now();if(!running){running=true;requestAnimationFrame(frame)}
+      if(first)setTimeout(()=>toast('Scroll to run · press Space or tap the ground to jump · collect coins · hit the ? blocks',6000),1200)}
+  }
+  blocks.forEach(b=>b.addEventListener('click',()=>{
+    if(b.classList.contains('used'))return;
+    b.classList.add('used','hit');
+    const r=b.getBoundingClientRect(),c=document.createElement('span');
+    c.className='pop';c.textContent='🪙';c.style.left=(r.left+4)+'px';c.style.top=(r.top-10)+'px';document.body.appendChild(c);setTimeout(()=>c.remove(),800);
+    got++;count();toast(b.dataset.fact,4200);if(got===TOTAL)setTimeout(won,4300);
+  }));
+  addEventListener('keydown',e=>{
+    if(!on||e.code!=='Space'||e.repeat)return;
+    const a=document.activeElement;
+    if(a&&/^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(a.tagName)||$('#dlg').open||$('#lb').open)return;
+    e.preventDefault();jump();
+  });
+  ['#ground','#runner'].forEach(q=>$(q).addEventListener('pointerdown',jump));
+  tg.onclick=()=>setOn(!on,true);
+  addEventListener('resize',layout);
+  count();setOn(on,true);
+})();
+</script>
+</body>
+</html>
