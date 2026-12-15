@@ -706,7 +706,8 @@ $$('#cert-filters .chip').forEach(b=>b.onclick=()=>{
   const strip=$('#game'),runner=$('#runner'),spr=runner.firstElementChild,ct=$('#coinct'),tg=$('#gametoggle'),tt=$('#gtoast');
   const AIR=[.07,.18,.29,.41,.53,.65,.77,.89],blocks=$$('.qblock'),TOTAL=AIR.length+blocks.length;
   const saved=store.get('game');
-  let on=saved!==null?saved==='1':!reduce;
+  const phone=matchMedia('(max-width:640px)').matches; /* phones: game starts off so nothing floats over the text */
+  let on=saved!==null?saved==='1':!(reduce||phone);
   let got=0,x=0,tx=0,y=0,vy=0,face=1,cleared=false,W=innerWidth,last=performance.now(),tm=0,running=false;
   const coins=AIR.map(p=>{const d=document.createElement('div');d.className='gcoin';d.dataset.p=p;strip.appendChild(d);return d});
   const maxX=()=>Math.max(80,W-100), px=p=>10+p*(maxX()-10);
@@ -733,8 +734,8 @@ $$('#cert-filters .chip').forEach(b=>b.onclick=()=>{
     if(p<.9)cleared=false;
     requestAnimationFrame(frame);
   }
-  function setOn(v,first){
-    on=v;store.set('game',v?'1':'0');document.body.classList.toggle('game-on',v);tg.setAttribute('aria-pressed',v);
+  function setOn(v,first,init){
+    on=v;if(!init)store.set('game',v?'1':'0');document.body.classList.toggle('game-on',v);tg.setAttribute('aria-pressed',v);
     if(v){layout();last=performance.now();if(!running){running=true;requestAnimationFrame(frame)}
       if(first)setTimeout(()=>toast(matchMedia('(pointer:coarse)').matches?'Scroll to run · tap the ground to jump · collect coins · tap the ? blocks':'Scroll to run · press Space or tap the ground to jump · collect coins · hit the ? blocks',6000),1200)}
   }
@@ -754,7 +755,7 @@ $$('#cert-filters .chip').forEach(b=>b.onclick=()=>{
   ['#ground','#runner'].forEach(q=>$(q).addEventListener('pointerdown',jump));
   tg.onclick=()=>setOn(!on,true);
   addEventListener('resize',layout);
-  count();setOn(on,true);
+  count();setOn(on,true,true);
 })();
 </script>
 </body>
