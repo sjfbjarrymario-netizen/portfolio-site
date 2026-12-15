@@ -456,6 +456,11 @@ const projects=[
   overview:"At Gardner College (formerly Informatics International College) in Diliman, Quezon City, I combined classroom instruction with day-to-day technical support.",
   points:["Installed and maintained software and network equipment","Troubleshot computers and resolved user issues","Taught IT subjects and supported students' practical work","Advised the CoreTech School Club (Jul 2023 — Dec 2025)"],
   stats:[["7 yrs","In the role"],["3","Awards, 2024–2025"],["2023–25","Club adviser"]]},
+ {id:10,link:"https://sjfb-ursp.vercel.app/login",linkText:"URSP",cat:"Work",badge:"URSP",title:"URSP: Unified Resource & Services Portal",org:"St. Joseph Fish Brokerage, Inc.",role:"Developer",period:"2026 — Present",
+  summary:"A web portal I built for the company that brings supplies, stock requests, audits and IT devices into one place.",tags:["Next.js","TypeScript","Supabase","Vercel"],
+  overview:"URSP (Unified Resource & Services Portal) started as an inventory system and grew into a single portal for the company's supplies, consumables, furniture and equipment, and IT devices. I converted the original PHP version to TypeScript so it follows the company standard, and it now runs on Vercel with a Supabase (Postgres) database. It is live and in use. Sign-in is required, so visitors will see only the login page; get in touch for a walkthrough.",
+  points:["Supply and restock requests with approval and release steps","Stock audits, reports, and Excel and PDF exports with the company letterhead","Roles and permissions for Admin, Staff, Auditor and User, with sign-up approval and password reset by email","IT device register with assign, transfer and return, IT requests and an IT dashboard","Purchased-stock tracking, a calendar, a stock-room map and a built-in chat"],
+  stats:[["Live","In use"],["4","User roles"],["Next.js","TypeScript"]]},
  {id:2,img:"images/st-joseph.jpg",fit:"contain",cat:"Work",badge:"Now",title:"Software Development",org:"St. Joseph Fish Brokerage, Inc.",role:"IT Staff (Software Development)",period:"May 2026 — Present",
   summary:"Building and maintaining software for a Navotas-based fish brokerage.",tags:["Software development","AI-assisted coding","Databases"],
   overview:"My current role: software development and IT support at St. Joseph Fish Brokerage in Navotas City.",
@@ -553,7 +558,7 @@ function openCase(id){
    <div class="cs"><h4>Overview</h4><p>${esc(p.overview)}</p><h4>Highlights</h4><ul class="pts">${p.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
    <div class="label">At a glance</div>
    <div class="results">${p.stats.map(r=>`<div class="res"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('')}</div>
-   <a class="btn" href="#contact" onclick="dlg.close()">Get in touch</a></div>`;
+   ${p.link?`<a class="btn" href="${p.link}" target="_blank" rel="noopener noreferrer" style="margin-right:10px">Visit ${esc(p.linkText||'site')} ↗</a>`:''}<a class="btn" href="#contact" onclick="dlg.close()">Get in touch</a></div>`;
   dlg.showModal();dlg.scrollTop=0;
 }
 $('#work-grid').addEventListener('click',e=>{const b=e.target.closest('.proj');if(b)openCase(b.dataset.id)});
